@@ -6,7 +6,7 @@
 
 ---
 
-Group Member 1:
+Group Member 1: Jacob Keller
 Group Member 2:
 Group Member 3:
 Group Member 4:
@@ -89,10 +89,13 @@ define emp2 = .<new Company>init(55000)
 **Critical Thinking Questions:**
 
 1. What is `<Company>employeeCount` after creating all three employees?
+<br>**3**
 
 2. What is `<Manager>employeeCount`? Why is it the same as Company's count?
+<br>**3**
 
 3. Why does `.<mgr1>getCompanyName()` return `"TechCorp Management"` instead of `"TechCorp"`? What would happen if we used `<myclass>` instead of `<self>`?
+<br>**`.<mgr1>getCompanyName()` returns `"TechCorp Management"` because the companyName under the Manager class is defined as such. 
 
 ### Model 5B: Advanced Shadowing
 

@@ -6,42 +6,10 @@
 
 ---
 
-Group Member 1:
-Group Member 2:
+Group Member 1: Ivan/Pilot
+Group Member 2: Jacob/Recorder
 Group Member 3:
 Group Member 4:
-
----
-
-### Running Code Examples
-
-**Note:** To run the code examples in this activity, you have two options:
-
-1. **Direct REPL input**: Type or paste the code directly into the REPL after running `rep`
-
-2. **File + Interactive mode** (Recommended for longer examples):
-   - Copy the code block to a file (e.g., `example.obj`)
-   - Run: `(cat example.obj; cat) | rep`
-   - This executes the file first, then keeps the REPL open for follow-up experiments
-   - You can reference variables and objects defined in the file
-
-Example workflow:
-
-```bash
-# Save Program A to a file
-echo "define MyClass = class
-    field x
-end" > programA.obj
-
-# Run it with interactive follow-up
-(cat programA.obj; cat) | rep
-# Now you can type: define obj = new MyClass
-# And continue experimenting with MyClass
-```
-
-This technique is especially useful when you want to test variations without retyping the base code.
-
----
 
 ## Part 1: Classes Are Values (20 minutes)
 
@@ -60,16 +28,18 @@ end
 define AnotherRef = MyClass
 define obj1 = new MyClass
 define obj2 = new AnotherRef
-
 ```
 
 **Critical Thinking Questions:**
 
 1. What type of value is `MyClass`? (Hint: try `MyClass` by itself in the REPL)
+   <br>**MyClass is of type "class" of name "MyClass**
 
 2. Can you assign a class to a variable? What does this tell you about classes in OBJ?
+   <br>**You can assign a class to a variable**
 
 3. Do `obj1` and `obj2` come from the same class definition? How can you verify this?
+   <br>**No because obj1 is being defined as a new "Myclass" that's seperatre . You can verify this by checking into the parse tree.**
 
 ### Model 1B: Fields Are Instance-Specific
 
@@ -92,20 +62,24 @@ define c2 = .<new Counter>init()
 .<c1>increment()
 .<c1>increment()
 .<c2>increment()
-
 ```
 
 **Critical Thinking Questions:**
 
 4. What values do `.<c1>getCount()` and `.<c2>getCount()` return?
 
+<br>** `.<c1>getCount()` returns 1 and 2 while '.<c2>getCount()` only returns 1.**
+
 5. Why are the counts different even though both objects come from the same class?
+   <br>**The counts are different because c1 calls the increment method twice wheras c2 only calls it once.**
 
 6. What does `count` refer to in the context of a method? (Without any prefix?)
+   <br>\*\*
 
 **Synthesis Question:**
 
 7. In Python, you write `self.count`. In OBJ, you can write just `count` or `<this>count`. What's the key difference in how these languages handle object member access?
+   <br>**The key difference is that Python is more explicit in regards to context whereas OBJ is more implicit and assumes the most common case.**
 
 ---
 
@@ -141,17 +115,19 @@ end
 define p1 = new Point
 .<p1>init(3, 4)
 
-define p2 = .<new Point>init(5, 6)
-
+define p2 = .<new Point>init(5, 6)  % Method chaining!
 ```
 
 **Critical Thinking Questions:**
 
 8. What's the difference between how `p1` and `p2` are created?
+   <br>**p1 seperates creation and initialization while p2 chains these two methods together in one line.**
 
 9. Why do `init` and `moveTo` return `this`? What does this enable?
+   <br>**They return 'this' because they both refer to the most recent instance.**
 
 10. Try: `.<.<.<new Point>init(1,2)>moveTo(3,4)>getX()`. What programming pattern does this demonstrate?
+    <br>**This represents method chaining**
 
 ### Model 2B: Understanding `<expr>member` Syntax
 
@@ -188,18 +164,20 @@ define answer = .<calc>getResult()
 
 % What about this?
 define directAccess = <calc>result  % Does this work?
-
 ```
 
 **Critical Thinking Questions:**
 
 11. What's the difference between `.<calc>getResult()` and `<calc>result`?
+    <br>**The difference is 'getResult' creates an object 'answer' for the result whereas 'result' just returns the result alone. 'getResult' is isolated to that method whereas 'result' is not**
 
 12. When would you use `.<obj>method()` vs `<obj>field`?
+    <br>**You would use method() when you want to compute a resutl whereas field would be used when you want to access data directly.**
 
 **Synthesis Question:**
 
 13. Design Pattern Recognition: The pattern of returning `this` from methods is called "fluent interface" or "method chaining". Name a real-world library or API that uses this pattern extensively.
+    <br>**jQuerey and Pandas are libraries that use this pattern.**
 
 ---
 
@@ -234,20 +212,21 @@ define acc1 = .<new BankAccount>init(100)
 define acc2 = .<new BankAccount>init(200)
 define acc3 = .<new BankAccount>init(300)
 
-.<acc1>getAccountNumber()
-.<acc2>getAccountNumber()
-.<acc3>getAccountNumber()
+.<acc1>getAccountNumber()  % 1
+.<acc2>getAccountNumber()  % 2
+.<acc3>getAccountNumber()  % 3
 
 % Check the static counter:
-<BankAccount>totalAccounts
-
+<BankAccount>totalAccounts  % 3
 ```
 
 **Critical Thinking Questions:**
 
 14. What value does `<BankAccount>totalAccounts` have after creating three accounts?
+    <br>**<BankAccount>totalAccounts has a value of 3.**
 
 15. Each account has a unique `accountNumber`. How is this achieved using static members?
+    <br>\*\*This is achieved
 
 16. Can you access `bankName` through an object like `<acc1>bankName`? Try it. What happens?
 
@@ -266,8 +245,8 @@ define Vehicle = class
         this
     }
 
-    method getWheels = proc() <self>wheels
-    method getManufacturer = proc() <self>manufacturer
+    method getWheels = proc() <myclass>wheels
+    method getManufacturer = proc() <myclass>manufacturer
     method getVIN = proc() vin
 end
 
@@ -287,20 +266,23 @@ define myBike = .<new Motorcycle>init("BIKE456")
 .<myBike>getWheels()     % 2
 .<myCar>getManufacturer()  % "Generic Motors"
 .<myBike>getManufacturer() % "Speed Bikes Inc"
-
 ```
 
 **Critical Thinking Questions:**
 
-17. What does `<self>` refer to in the `getWheels` method?
+17. What does `<myclass>` refer to in the `getWheels` method?
+    <br>**`<myclass>` in the getWheels method refers to the class of the current objects instance.
+    For example, when you call `<myCar>`.getWheels, `<myclass>` refers to Car and returns 4.**
 
 18. Why does `myCar` return 4 wheels and `myBike` return 2 wheels even though both use the same `getWheels` method?
+    <br>\*\* `myCar` returns 4 wheels because when Car is defined, its static variable is set to 4 same as Bike just with 2.
 
 19. What manufacturer does the Car show? Why?
+    <br>\*\*It shows [71,101,110,101,114,105,99,32,77,111,116,111,114,115] because this is the ASCII representation of "Generic Motors".
 
 **Synthesis Question:**
 
-20. This is different from Java/C++ where static members are accessed via the class name. What advantage does `<self>` provide in inherited methods?
+20. This is different from Java/C++ where static members are accessed via the class name. What advantage does `<myclass>` provide in inherited methods?
 
 ---
 
@@ -349,7 +331,6 @@ define myDog = .<new Dog>init("Buddy", 3, "Golden Retriever")
 <myDog>name    % "Buddy"
 <myDog>age     % 3
 <myDog>breed   % "Golden Retriever"
-
 ```
 
 **Critical Thinking Questions:**
@@ -357,8 +338,10 @@ define myDog = .<new Dog>init("Buddy", 3, "Golden Retriever")
 21. Draw a diagram showing the structure of the `myDog` object. What fields does it contain?
 
 22. When Dog's `init` calls `.<super>init(n, a)`, what does `<super>` refer to?
+    <br>**`<super>` refers to creating a new instace of whatever parent you define.**
 
 23. Can Dog access Animal's fields through inheritance? How do you know?
+    <br>**Dog can access Animal's field because the Dog.init method successfully calls `.<super>init(n, a)`, which executes Animal.init**
 
 ### Model 4B: Understanding Object Parts
 
@@ -397,14 +380,15 @@ define obj = .<new C>init()
 .<obj>getMyX()      % 3
 .<obj>getParentX()  % 2
 % Can we get A's x? Not directly from C...
-
 ```
 
 **Critical Thinking Questions:**
 
 24. What happens when multiple classes in a hierarchy have the same field name?
+    <br>**When multiple classes in a hierarchy have the same field name, each class gets its own seperate instance of that field. This is called Field Shadowing.
 
-25. Can you access A's `x` from C's method? (This is a limitation we'll address next Class!)
+25. Can you access A's `x` from C's method? (This is a limitation we'll address tomorrow!)
+    <br>** We cannot access A's 'x' from C's method because C is an instance of B, not A. We could access A's `x` through B.
 
 26. Draw the object structure showing all three `x` fields. How are they organized?
 
@@ -485,6 +469,20 @@ end
 30. What would you add to make this more realistic?
 
 ---
+
+## Reflection (5 minutes)
+
+**Individual Reflection** (write your own answers):
+
+31. What surprised you most about how OBJ handles object-oriented programming?
+
+32. What's one thing OBJ does that you wish your favorite language did?
+
+33. What's still confusing that you want to explore tomorrow?
+
+**Group Share:**
+
+34. Share one "aha!" moment your group had during this activity.
 
 ---
 
